@@ -1,0 +1,116 @@
+C:\Users\jonah\Documents\Codex\2026-12-07\code-a-quest-and-android-app\quest\build.gradle:8: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+        targetSdk 34
+        ~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application or sdk runs on a version of Android that is more
+   recent than your targetSdkVersion specifies that it has been tested with,
+   various compatibility modes kick in. This ensures that your application
+   continues to work, but it may look out of place. For example, if the
+   targetSdkVersion is less than 14, your app may get an option button in the
+   UI.
+
+   To fix this issue, set the targetSdkVersion to the highest available value.
+   Then test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+C:\Users\jonah\Documents\Codex\2026-12-07\code-a-quest-and-android-app\common\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:7: Warning: The attribute android:dataExtractionRules only applies for Android 12 and higher; since minSdkVersion is API 29 you should also set android:fullBackupContent [DataExtractionRules]
+    <application android:dataExtractionRules="@xml/pairing_backup_rules" />
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+C:\Users\jonah\Documents\Codex\2026-12-07\code-a-quest-and-android-app\quest\src\main\java\dev\questlink\quest\RemoteScreen.java:34: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+        viewport=new Viewport(getWidth(),getHeight(),bitmap.getWidth(),bitmap.getHeight());canvas.drawBitmap(bitmap,null,new RectF(viewport.left,viewport.top,viewport.left+viewport.width,viewport.top+viewport.height),paint);
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\jonah\Documents\Codex\2026-12-07\code-a-quest-and-android-app\quest\src\main\java\dev\questlink\quest\RemoteScreen.java:34: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+        viewport=new Viewport(getWidth(),getHeight(),bitmap.getWidth(),bitmap.getHeight());canvas.drawBitmap(bitmap,null,new RectF(viewport.left,viewport.top,viewport.left+viewport.width,viewport.top+viewport.height),paint);
+                                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "DrawAllocation":
+   You should avoid allocating objects during a drawing or layout operation.
+   These are called frequently, so a smooth UI can be interrupted by garbage
+   collection pauses caused by the object allocations.
+
+   The way this is generally handled is to allocate the needed objects up
+   front and to reuse them for each drawing operation.
+
+   Some methods allocate memory on your behalf (such as Bitmap.create), and
+   these should be handled in the same way.
+
+C:\Users\jonah\Documents\Codex\2026-12-07\code-a-quest-and-android-app\quest\src\main\java\dev\questlink\quest\RemoteScreen.java:12: Warning: Custom view RemoteScreen is missing constructor used by tools: (Context) or (Context,AttributeSet) or (Context,AttributeSet,int) [ViewConstructor]
+public final class RemoteScreen extends View {
+                   ~~~~~~~~~~~~
+
+   Explanation for issues of type "ViewConstructor":
+   Some layout tools (such as the Android layout editor) need to find a
+   constructor with one of the following signatures:
+   * View(Context context)
+   * View(Context context, AttributeSet attrs)
+   * View(Context context, AttributeSet attrs, int defStyle)
+
+   If your custom view needs to perform initialization which does not apply
+   when used in a layout editor, you can surround the given code with a check
+   to see if View#isInEditMode() is false, since that method will return false
+   at runtime but true within a user interface editor.
+
+C:\Users\jonah\Documents\Codex\2026-12-07\code-a-quest-and-android-app\quest\src\main\java\dev\questlink\quest\MainActivity.java:47: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        remember=new CheckBox(this);remember.setText("Remember this phone");remember.setTextColor(Color.WHITE);remember.setChecked(true);pairing.addView(remember);
+                                                     ~~~~~~~~~~~~~~~~~~~~~
+C:\Users\jonah\Documents\Codex\2026-12-07\code-a-quest-and-android-app\quest\src\main\java\dev\questlink\quest\MainActivity.java:61: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        CheckBox two=new CheckBox(this);two.setText("Two-finger drag");two.setTextColor(Color.WHITE);two.setOnCheckedChangeListener((b,checked)->screen.twoFinger(checked));toggles.addView(two);
+                                                    ~~~~~~~~~~~~~~~~~
+C:\Users\jonah\Documents\Codex\2026-12-07\code-a-quest-and-android-app\quest\src\main\java\dev\questlink\quest\MainActivity.java:71: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        disconnect(null); connect.setEnabled(false); status.setText("Connecting securely…");
+                                                                    ~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\jonah\Documents\Codex\2026-12-07\code-a-quest-and-android-app\quest\src\main\java\dev\questlink\quest\MainActivity.java:95: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            main.post(()->{ if(connection==c) { pairing.setVisibility(View.GONE); key.setText(""); status.setText("Connected · waiting for the first frame"); ((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(key.getWindowToken(),0); } });
+                                                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\jonah\Documents\Codex\2026-12-07\code-a-quest-and-android-app\quest\src\main\java\dev\questlink\quest\MainActivity.java:126: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        try{sendPacket(SecureChannel.COMMAND,command.encode());}catch(IOException e){status.setText("Command could not be sent.");}
+                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\jonah\Documents\Codex\2026-12-07\code-a-quest-and-android-app\quest\src\main\java\dev\questlink\quest\MainActivity.java:128: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+    private void sendGesture(TouchGesture gesture){try{sendPacket(SecureChannel.TOUCH,gesture.encode());}catch(IOException e){status.setText("Gesture could not be sent.");}}
+                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\jonah\Documents\Codex\2026-12-07\code-a-quest-and-android-app\quest\src\main\java\dev\questlink\quest\MainActivity.java:131: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        if(c==null || c.channel==null) { status.setText("Connect to your phone first."); return; }
+                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\jonah\Documents\Codex\2026-12-07\code-a-quest-and-android-app\quest\src\main\java\dev\questlink\quest\MainActivity.java:136: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        if(connection==null) { status.setText("Connect to your phone first."); return; }
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+0 errors, 13 warnings

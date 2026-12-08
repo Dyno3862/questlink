@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="18" failures="0"><testsuite name="dev.questlink.core.ExtensionsTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-08T02:06:51" hostname="JONAH-PC" time="0.039">
+  <properties />
+  <testcase name="fivePointersPreserveStaggeredTimingAndPaths" classname="dev.questlink.core.ExtensionsTest" time="0.003" />
+  <testcase name="zoomAndScrollHaveCorrectDirection" classname="dev.questlink.core.ExtensionsTest" time="0.0" />
+  <testcase name="rejectsUnboundedAndNonfiniteGestures" classname="dev.questlink.core.ExtensionsTest" time="0.002" />
+  <testcase name="savedCredentialAuthenticatesAndMultiplexes" classname="dev.questlink.core.ExtensionsTest" time="0.027" />
+  <testcase name="revokedCredentialIsRejected" classname="dev.questlink.core.ExtensionsTest" time="0.002" />
+  <testcase name="audioFormatRoundTripAndBounds" classname="dev.questlink.core.ExtensionsTest" time="0.001" />
+  <testcase name="wrongSavedSecretIsRejected" classname="dev.questlink.core.ExtensionsTest" time="0.002" />
+  <system-out />
+  <system-err />
+</testsuite><testsuite name="dev.questlink.core.ProtocolTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-08T02:06:51" hostname="JONAH-PC" time="0.279">
+  <properties />
+  <testcase name="tamperingFailsAuthentication" classname="dev.questlink.core.ProtocolTest" time="0.003" />
+  <testcase name="authenticatesAndStreamsBothDirections" classname="dev.questlink.core.ProtocolTest" time="0.253" />
+  <testcase name="replayFailsAuthentication" classname="dev.questlink.core.ProtocolTest" time="0.002" />
+  <testcase name="rejectsWrongPairingKey" classname="dev.questlink.core.ProtocolTest" time="0.001" />
+  <testcase name="mapsLandscapeAndRejectsEmptyView" classname="dev.questlink.core.ProtocolTest" time="0.0" />
+  <testcase name="pairingKeysNormalizeAndAreFresh" classname="dev.questlink.core.ProtocolTest" time="0.014" />
+  <testcase name="rejectsOversizePayload" classname="dev.questlink.core.ProtocolTest" time="0.002" />
+  <testcase name="trailingCommandDataRejected" classname="dev.questlink.core.ProtocolTest" time="0.0" />
+  <testcase name="mapsPortraitInsideLandscapePanel" classname="dev.questlink.core.ProtocolTest" time="0.001" />
+  <testcase name="gestureRoundTripAndUnicode" classname="dev.questlink.core.ProtocolTest" time="0.0" />
+  <testcase name="malformedGesturesAndUnknownActionsAreRejected" classname="dev.questlink.core.ProtocolTest" time="0.002" />
+  <system-out />
+  <system-err />
+</testsuite></testsuites>

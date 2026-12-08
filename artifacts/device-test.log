@@ -1,0 +1,17 @@
+PASS: Android system consent starts a foreground capture session
+✓ Launched dev.questlink.quest
+PASS: Wrong pairing key rejected on real app connection
+PASS: Authenticated emulator-to-Meta panel connection
+PASS: View-only mode blocks remote taps
+PASS: Tap travels through Quest panel and accessibility to phone
+PASS: Long press travels through Quest panel
+PASS: Quest keyboard replaces text in focused phone field
+PASS: Swipe scrolls phone content
+PASS: Landscape capture resize and rotated tap mapping
+PASS: Quest Home button navigates phone
+PASS: Quest Recents and Back commands stay connected
+PASS: Explicit disconnect and authenticated reconnect
+PASS: Phone Stop releases projection and disconnects viewer
+PASS: New session rotates key and rejects previous key
+PASS: Locking phone revokes sharing
+PASS: No AndroidRuntime crashes on either test device

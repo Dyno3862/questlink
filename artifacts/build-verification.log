@@ -1,0 +1,201 @@
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources NO-SOURCE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :core:compileTestJava UP-TO-DATE
+> Task :core:processTestResources NO-SOURCE
+> Task :core:testClasses UP-TO-DATE
+> Task :core:test UP-TO-DATE
+> Task :phone:preBuild UP-TO-DATE
+> Task :phone:preDebugBuild UP-TO-DATE
+> Task :phone:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :common:preBuild UP-TO-DATE
+> Task :common:preDebugBuild UP-TO-DATE
+> Task :common:generateDebugResValues UP-TO-DATE
+> Task :common:generateDebugResources UP-TO-DATE
+> Task :common:packageDebugResources UP-TO-DATE
+> Task :common:parseDebugLocalResources UP-TO-DATE
+> Task :common:generateDebugRFile UP-TO-DATE
+> Task :common:javaPreCompileDebug UP-TO-DATE
+> Task :common:compileDebugJavaWithJavac UP-TO-DATE
+> Task :common:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :phone:javaPreCompileDebug UP-TO-DATE
+> Task :common:compileDebugLibraryResources UP-TO-DATE
+> Task :common:writeDebugAarMetadata UP-TO-DATE
+> Task :phone:checkDebugAarMetadata UP-TO-DATE
+> Task :phone:generateDebugResValues UP-TO-DATE
+> Task :phone:mapDebugSourceSetPaths UP-TO-DATE
+> Task :phone:generateDebugResources UP-TO-DATE
+> Task :phone:mergeDebugResources UP-TO-DATE
+> Task :phone:packageDebugResources UP-TO-DATE
+> Task :phone:parseDebugLocalResources UP-TO-DATE
+> Task :phone:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :common:extractDeepLinksDebug UP-TO-DATE
+> Task :common:processDebugManifest UP-TO-DATE
+> Task :phone:extractDeepLinksDebug UP-TO-DATE
+> Task :phone:processDebugMainManifest UP-TO-DATE
+> Task :phone:processDebugManifest UP-TO-DATE
+> Task :phone:processDebugManifestForPackage UP-TO-DATE
+> Task :phone:processDebugResources UP-TO-DATE
+> Task :phone:compileDebugJavaWithJavac UP-TO-DATE
+> Task :common:mergeDebugShaders UP-TO-DATE
+> Task :common:compileDebugShaders NO-SOURCE
+> Task :common:generateDebugAssets UP-TO-DATE
+> Task :common:mergeDebugAssets UP-TO-DATE
+> Task :phone:mergeDebugShaders UP-TO-DATE
+> Task :phone:compileDebugShaders NO-SOURCE
+> Task :phone:generateDebugAssets UP-TO-DATE
+> Task :phone:mergeDebugAssets UP-TO-DATE
+> Task :phone:compressDebugAssets UP-TO-DATE
+> Task :common:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :phone:desugarDebugFileDependencies UP-TO-DATE
+> Task :phone:dexBuilderDebug UP-TO-DATE
+> Task :phone:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :common:processDebugJavaRes NO-SOURCE
+> Task :phone:processDebugJavaRes NO-SOURCE
+> Task :phone:mergeDebugJavaResource UP-TO-DATE
+> Task :phone:checkDebugDuplicateClasses UP-TO-DATE
+> Task :phone:mergeExtDexDebug UP-TO-DATE
+> Task :common:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :phone:mergeProjectDexDebug UP-TO-DATE
+> Task :phone:mergeLibDexDebug UP-TO-DATE
+> Task :common:mergeDebugJniLibFolders UP-TO-DATE
+> Task :common:mergeDebugNativeLibs NO-SOURCE
+> Task :common:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :phone:mergeDebugJniLibFolders UP-TO-DATE
+> Task :phone:mergeDebugNativeLibs NO-SOURCE
+> Task :phone:stripDebugDebugSymbols NO-SOURCE
+> Task :phone:validateSigningDebug UP-TO-DATE
+> Task :phone:writeDebugAppMetadata UP-TO-DATE
+> Task :phone:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :phone:packageDebug UP-TO-DATE
+> Task :phone:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :phone:assembleDebug UP-TO-DATE
+> Task :quest:preBuild UP-TO-DATE
+> Task :quest:preDebugBuild UP-TO-DATE
+> Task :quest:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :quest:javaPreCompileDebug UP-TO-DATE
+> Task :quest:checkDebugAarMetadata UP-TO-DATE
+> Task :quest:generateDebugResValues UP-TO-DATE
+> Task :quest:mapDebugSourceSetPaths UP-TO-DATE
+> Task :quest:generateDebugResources UP-TO-DATE
+> Task :quest:mergeDebugResources UP-TO-DATE
+> Task :quest:packageDebugResources UP-TO-DATE
+> Task :quest:parseDebugLocalResources UP-TO-DATE
+> Task :quest:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :quest:extractDeepLinksDebug UP-TO-DATE
+> Task :quest:processDebugMainManifest UP-TO-DATE
+> Task :quest:processDebugManifest UP-TO-DATE
+> Task :quest:processDebugManifestForPackage UP-TO-DATE
+> Task :quest:processDebugResources UP-TO-DATE
+
+> Task :quest:compileDebugJavaWithJavac
+
+> Task :quest:mergeDebugShaders UP-TO-DATE
+> Task :quest:compileDebugShaders NO-SOURCE
+> Task :quest:generateDebugAssets UP-TO-DATE
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+> Task :quest:mergeDebugAssets UP-TO-DATE
+> Task :quest:compressDebugAssets UP-TO-DATE
+> Task :quest:desugarDebugFileDependencies UP-TO-DATE
+> Task :quest:dexBuilderDebug
+> Task :quest:mergeDebugGlobalSynthetics UP-TO-DATE
+> Task :quest:processDebugJavaRes NO-SOURCE
+> Task :quest:mergeDebugJavaResource UP-TO-DATE
+> Task :quest:checkDebugDuplicateClasses UP-TO-DATE
+> Task :quest:mergeExtDexDebug UP-TO-DATE
+> Task :quest:mergeLibDexDebug UP-TO-DATE
+> Task :quest:mergeDebugJniLibFolders UP-TO-DATE
+> Task :quest:mergeDebugNativeLibs NO-SOURCE
+> Task :quest:stripDebugDebugSymbols NO-SOURCE
+> Task :quest:validateSigningDebug UP-TO-DATE
+> Task :quest:writeDebugAppMetadata UP-TO-DATE
+> Task :quest:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :quest:preDebugAndroidTestBuild SKIPPED
+> Task :quest:javaPreCompileDebugAndroidTest UP-TO-DATE
+> Task :quest:checkDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :quest:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :quest:mapDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :quest:generateDebugAndroidTestResources UP-TO-DATE
+> Task :quest:mergeDebugAndroidTestResources UP-TO-DATE
+> Task :quest:processDebugAndroidTestManifest UP-TO-DATE
+> Task :quest:processDebugAndroidTestResources UP-TO-DATE
+> Task :quest:mergeDebugAndroidTestShaders UP-TO-DATE
+> Task :quest:compileDebugAndroidTestShaders NO-SOURCE
+> Task :quest:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :quest:mergeDebugAndroidTestAssets UP-TO-DATE
+> Task :quest:compressDebugAndroidTestAssets UP-TO-DATE
+> Task :quest:desugarDebugAndroidTestFileDependencies UP-TO-DATE
+> Task :quest:processDebugAndroidTestJavaRes NO-SOURCE
+> Task :quest:mergeDebugAndroidTestJavaResource UP-TO-DATE
+> Task :quest:checkDebugAndroidTestDuplicateClasses UP-TO-DATE
+> Task :quest:mergeExtDexDebugAndroidTest UP-TO-DATE
+> Task :quest:mergeLibDexDebugAndroidTest UP-TO-DATE
+> Task :quest:mergeDebugAndroidTestJniLibFolders UP-TO-DATE
+> Task :quest:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :quest:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :quest:validateSigningDebugAndroidTest UP-TO-DATE
+> Task :quest:writeDebugAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :common:stripDebugDebugSymbols NO-SOURCE
+> Task :common:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :quest:mergeProjectDexDebug
+> Task :common:extractDebugAnnotations UP-TO-DATE
+> Task :common:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :common:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :common:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :common:prepareDebugArtProfile UP-TO-DATE
+> Task :common:prepareLintJarForPublish UP-TO-DATE
+> Task :common:mergeDebugJavaResource UP-TO-DATE
+> Task :common:syncDebugLibJars UP-TO-DATE
+> Task :common:bundleDebugLocalLintAar UP-TO-DATE
+> Task :common:createFullJarDebug UP-TO-DATE
+> Task :common:preDebugAndroidTestBuild UP-TO-DATE
+> Task :common:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :common:writeDebugLintModelMetadata UP-TO-DATE
+> Task :common:generateDebugAndroidTestLintModel UP-TO-DATE
+> Task :common:extractProguardFiles UP-TO-DATE
+> Task :common:generateDebugLintModel UP-TO-DATE
+> Task :common:preDebugUnitTestBuild UP-TO-DATE
+> Task :common:generateDebugUnitTestLintModel UP-TO-DATE
+> Task :common:lintAnalyzeDebug UP-TO-DATE
+> Task :common:lintAnalyzeDebugAndroidTest UP-TO-DATE
+> Task :common:lintAnalyzeDebugUnitTest UP-TO-DATE
+> Task :phone:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :quest:bundleDebugClassesToCompileJar
+> Task :quest:packageDebug
+> Task :quest:createDebugApkListingFileRedirect UP-TO-DATE
+> Task :quest:assembleDebug
+> Task :quest:compileDebugAndroidTestJavaWithJavac
+> Task :quest:dexBuilderDebugAndroidTest
+> Task :quest:mergeDebugAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :phone:preDebugAndroidTestBuild SKIPPED
+> Task :phone:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :phone:generateDebugAndroidTestLintModel UP-TO-DATE
+> Task :phone:extractProguardFiles UP-TO-DATE
+> Task :phone:generateDebugLintReportModel UP-TO-DATE
+> Task :phone:preDebugUnitTestBuild UP-TO-DATE
+> Task :phone:generateDebugUnitTestLintModel UP-TO-DATE
+> Task :quest:mergeProjectDexDebugAndroidTest
+> Task :phone:lintAnalyzeDebug UP-TO-DATE
+> Task :phone:lintAnalyzeDebugAndroidTest UP-TO-DATE
+> Task :phone:lintAnalyzeDebugUnitTest UP-TO-DATE
+> Task :phone:lintReportDebug UP-TO-DATE
+> Task :phone:lintDebug
+> Task :quest:generateDebugAndroidTestLintModel
+> Task :quest:extractProguardFiles UP-TO-DATE
+> Task :quest:generateDebugLintReportModel
+> Task :quest:preDebugUnitTestBuild UP-TO-DATE
+> Task :quest:generateDebugUnitTestLintModel
+> Task :quest:packageDebugAndroidTest
+> Task :quest:createDebugAndroidTestApkListingFileRedirect UP-TO-DATE
+> Task :quest:assembleDebugAndroidTest
+> Task :quest:lintAnalyzeDebugUnitTest
+> Task :quest:lintAnalyzeDebugAndroidTest
+> Task :quest:lintAnalyzeDebug
+> Task :quest:lintReportDebug UP-TO-DATE
+> Task :quest:lintDebug
+[Incubating] Problems report is available at: file:///C:/Users/jonah/Documents/Codex/2026-12-07/code-a-quest-and-android-app/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 2s
+152 actionable tasks: 17 executed, 135 up-to-date

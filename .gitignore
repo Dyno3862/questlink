@@ -1,0 +1,16 @@
+.tools/
+.gradle/
+**/build/
+local.properties
+.idea/
+*.iml
+.serena/
+artifacts/*.png
+artifacts/*.apk
+artifacts/*.zip
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.jks
+*.keystore

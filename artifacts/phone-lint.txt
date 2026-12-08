@@ -1,0 +1,62 @@
+C:\Users\jonah\Documents\Codex\2026-12-07\code-a-quest-and-android-app\phone\src\main\res\xml\remote_control.xml:8: Warning: Attribute isAccessibilityTool is only used in API level 31 and higher (current min is 29) [UnusedAttribute]
+    android:isAccessibilityTool="false" />
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedAttribute":
+   This check finds attributes set in XML files that were introduced in a
+   version newer than the oldest version targeted by your application (with
+   the minSdkVersion attribute).
+
+   This is not an error; the application will simply ignore the attribute.
+   However, if the attribute is important to the appearance or functionality
+   of your application, you should consider finding an alternative way to
+   achieve the same result with only available attributes, and then you can
+   optionally create a copy of the layout in a layout-vNN folder which will be
+   used on API NN or higher where you can take advantage of the newer
+   attribute.
+
+   Note: This check does not only apply to attributes. For example, some tags
+   can be unused too, such as the new <tag> element in layouts introduced in
+   API 21.
+
+C:\Users\jonah\Documents\Codex\2026-12-07\code-a-quest-and-android-app\common\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:7: Warning: The attribute android:dataExtractionRules only applies for Android 12 and higher; since minSdkVersion is API 29 you should also set android:fullBackupContent [DataExtractionRules]
+    <application android:dataExtractionRules="@xml/pairing_backup_rules" />
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+C:\Users\jonah\Documents\Codex\2026-12-07\code-a-quest-and-android-app\phone\src\main\java\dev\questlink\phone\MainActivity.java:40: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        shareAudio=new CheckBox(this);shareAudio.setText("Share phone audio");shareAudio.setTextColor(Color.WHITE);shareAudio.setChecked(getPreferences(0).getBoolean("audio",true));root.addView(shareAudio);
+                                                         ~~~~~~~~~~~~~~~~~~~
+C:\Users\jonah\Documents\Codex\2026-12-07\code-a-quest-and-android-app\phone\src\main\java\dev\questlink\phone\MainActivity.java:82: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        address.setText("Phone address\n"+addresses());
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+0 errors, 4 warnings

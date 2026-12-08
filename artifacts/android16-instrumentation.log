@@ -1,0 +1,17 @@
+PASS: Native multi-pointer MotionEvents preserve both paths and staggered timing
+PASS: Lifted and retouched pointer IDs retain separate contacts
+PASS: Single-pointer two-finger drag fallback
+PASS: Cancelled and rotated gestures discarded
+PASS: Horizontal and vertical native mouse-wheel scrolling
+PASS: 48 kHz stereo AudioTrack playback and mute
+PASS: Android Keystore encrypted storage persists across instances and forgets credentials
+PASS: Android mDNS discovery resolves phone identity and retains address fallback
+Native multi-pointer MotionEvents preserve both paths and staggered timing
+Lifted and retouched pointer IDs retain separate contacts
+Single-pointer two-finger drag fallback
+Cancelled and rotated gestures discarded
+Horizontal and vertical native mouse-wheel scrolling
+48 kHz stereo AudioTrack playback and mute
+Android Keystore encrypted storage persists across instances and forgets credentials
+Android mDNS discovery resolves phone identity and retains address fallback
+ALL 8 ANDROID TESTS PASSED

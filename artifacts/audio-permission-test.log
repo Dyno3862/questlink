@@ -1,0 +1,2 @@
+PASS: denying RECORD_AUDIO disables audio; cancelling capture starts no projection
+PASS: screen-only sharing starts without audio permission

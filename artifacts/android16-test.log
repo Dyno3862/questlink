@@ -1,0 +1,7 @@
+PASS: notification denial followed by capture cancellation starts no projection
+PASS: Android 16 entire-screen consent starts capture after notification denial
+PORTRAIT 1080x2400 JPEG 576x1280
+LANDSCAPE 2400x1080 JPEG 1280x576
+PASS: authenticated stream, JPEG decode, portrait and landscape; frames=44
+
+PASS: no Android 16 runtime crash

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "emulator-5554",
+    "state": "device",
+    "model": "sdk gphone64 x86 64",
+    "device": "emu64xa",
+    "product": "sdk_gphone64_x86_64",
+    "transport_id": "1"
+  },
+  {
+    "id": "emulator-5556",
+    "state": "device",
+    "model": "Spatial Simulator on x86 64 gphone",
+    "device": "spatialsim_x86",
+    "product": "spatialsim_x86",
+    "transport_id": "2"
+  },
+  {
+    "id": "emulator-5558",
+    "state": "device",
+    "model": "sdk gphone64 x86 64",
+    "device": "emu64xa",
+    "product": "sdk_gphone64_x86_64",
+    "transport_id": "3"
+  }
+]

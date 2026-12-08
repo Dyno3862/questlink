@@ -1,0 +1,14 @@
+✓ Launched dev.questlink.quest
+PASS: v2 remembered pairing establishes control
+PASS: Zoom buttons produce two real phone pointers and opposite pinch directions
+PASS: Two-finger drag crosses Meta panel, network and AccessibilityService
+PASS: Dedicated scroll down/up move phone list in both directions
+PASS: Permitted 1000 Hz app audio captured as encrypted 48 kHz stereo PCM
+PASS: Remembered reconnect and viewer mute controls work during audio playback
+✓ Launched dev.questlink.quest
+PASS: Encrypted pairings survive both app process restarts and a new capture session
+PASS: Forgetting headset on phone immediately disconnects and rejects its saved credential
+PASS: Forget phone removes remembered entry on Quest
+PASS: Forgetting headset also rotates the enrollment key
+PASS: Fresh pairing succeeds after revocation
+PASS: No Android runtime crashes during v2 feature tests

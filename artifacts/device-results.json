@@ -1,0 +1,66 @@
+[
+  {
+    "test": "Android system consent starts a foreground capture session",
+    "result": "passed"
+  },
+  {
+    "test": "Wrong pairing key rejected on real app connection",
+    "result": "passed"
+  },
+  {
+    "test": "Authenticated emulator-to-Meta panel connection",
+    "result": "passed"
+  },
+  {
+    "test": "View-only mode blocks remote taps",
+    "result": "passed"
+  },
+  {
+    "test": "Tap travels through Quest panel and accessibility to phone",
+    "result": "passed"
+  },
+  {
+    "test": "Long press travels through Quest panel",
+    "result": "passed"
+  },
+  {
+    "test": "Quest keyboard replaces text in focused phone field",
+    "result": "passed"
+  },
+  {
+    "test": "Swipe scrolls phone content",
+    "result": "passed"
+  },
+  {
+    "test": "Landscape capture resize and rotated tap mapping",
+    "result": "passed"
+  },
+  {
+    "test": "Quest Home button navigates phone",
+    "result": "passed"
+  },
+  {
+    "test": "Quest Recents and Back commands stay connected",
+    "result": "passed"
+  },
+  {
+    "test": "Explicit disconnect and authenticated reconnect",
+    "result": "passed"
+  },
+  {
+    "test": "Phone Stop releases projection and disconnects viewer",
+    "result": "passed"
+  },
+  {
+    "test": "New session rotates key and rejects previous key",
+    "result": "passed"
+  },
+  {
+    "test": "Locking phone revokes sharing",
+    "result": "passed"
+  },
+  {
+    "test": "No AndroidRuntime crashes on either test device",
+    "result": "passed"
+  }
+]

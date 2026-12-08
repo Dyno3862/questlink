@@ -1,0 +1,50 @@
+[
+  {
+    "test": "v2 remembered pairing establishes control",
+    "result": "passed"
+  },
+  {
+    "test": "Zoom buttons produce two real phone pointers and opposite pinch directions",
+    "result": "passed"
+  },
+  {
+    "test": "Two-finger drag crosses Meta panel, network and AccessibilityService",
+    "result": "passed"
+  },
+  {
+    "test": "Dedicated scroll down/up move phone list in both directions",
+    "result": "passed"
+  },
+  {
+    "test": "Permitted 1000 Hz app audio captured as encrypted 48 kHz stereo PCM",
+    "result": "passed"
+  },
+  {
+    "test": "Remembered reconnect and viewer mute controls work during audio playback",
+    "result": "passed"
+  },
+  {
+    "test": "Encrypted pairings survive both app process restarts and a new capture session",
+    "result": "passed"
+  },
+  {
+    "test": "Forgetting headset on phone immediately disconnects and rejects its saved credential",
+    "result": "passed"
+  },
+  {
+    "test": "Forget phone removes remembered entry on Quest",
+    "result": "passed"
+  },
+  {
+    "test": "Forgetting headset also rotates the enrollment key",
+    "result": "passed"
+  },
+  {
+    "test": "Fresh pairing succeeds after revocation",
+    "result": "passed"
+  },
+  {
+    "test": "No Android runtime crashes during v2 feature tests",
+    "result": "passed"
+  }
+]

@@ -1,0 +1,11 @@
+<resources>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#5BE5CB</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">#0B111B</item>
+        <item name="android:statusBarColor">#0B111B</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <string name="control_description">Lets your paired Quest send taps, swipes, navigation and text to this phone while you are sharing. QuestLink uses the focused editable field for text entry; it does not record accessibility events. Stop sharing at any time in QuestLink or its notification. Enable only if you want remote control.</string>
+</resources>
