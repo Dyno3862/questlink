@@ -16,7 +16,7 @@ Test date: December 8, 2026 (America/New_York).
 
 The phone listens for pairing before screen capture starts and advertises its actual Wi-Fi address. Quest explicitly uses Wi-Fi sockets. Both screens display the same six-digit code and require confirmation before exchanging remembered credentials. Android's capture prompt remains required. Quest waits for the streaming listener to be ready before connecting, and failures give actionable Wi-Fi messages instead of just `ConnectException`. The phone setup screen stays awake.
 
-The GitHub repository is public. Both apps check releases, download the matching APK, verify size, SHA-256, package, increasing version code and signing certificate, and open Android's installer. System install permission and final user confirmation remain required. The release's attached updater-install log records the post-publication GitHub download/install test when available.
+The GitHub repository is public. Both apps check releases, download the matching APK, verify size, SHA-256, package, increasing version code and signing certificate, and open Android's installer. System install permission and final user confirmation remain required. **Post-publication update installation passed on both simulators.** Test clients containing the new updater, temporarily versioned 0.2.1/code 3, downloaded the public 0.3.0 assets. Both requested install permission and Android confirmation, installed code 4, preserved their encrypted saved-device records, and subsequently reported the latest version. See [installer results](artifacts/updater-install.log). The release source archive is the code snapshot from before this post-publication check; this additional evidence is also attached to the GitHub release.
 
 ## Evidence
 
