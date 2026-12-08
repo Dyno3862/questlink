@@ -1,4 +1,40 @@
-# QuestLink 0.2.0 test report
+# QuestLink 0.3.0 test report
+
+Test date: December 8, 2026 (America/New_York).
+
+## Current validation
+
+- **25 JVM tests passed**, including code agreement, confirmation on both devices, rejection on either device, timeout with only one confirmation, commitment validation and release-version ordering, plus existing encrypted transport/input tests.
+- **11 direct Wi-Fi integration checks passed** on Android 16 and Meta Spatial Simulator: discovery before capture, matching displayed codes, rejection on each device, one confirmation insufficient, both confirmations leading to Android consent, no capture before consent, encrypted sharing, remote tap, saved reconnect, cancelled renewed consent, lock revocation and no runtime crashes (related assertions grouped in 11 checks).
+- Phone and Meta instances used separate Wi-Fi addresses, **10.0.2.18** and **10.0.2.17**, with **no ADB TCP forwarding**. This exercises networking between separate virtual devices, unlike the 0.2 PC-forwarded baseline. It does not reproduce a physical router or headset radio.
+- **8 native Android checks passed** on Meta: multi-pointer paths/timing, retouched pointer IDs, two-finger fallback, cancellation/rotation, wheel scrolling, 48 kHz stereo playback/mute, Keystore persistence/revocation and mDNS.
+- **IPv4 entry passed** on Meta: text/URI keyboard requested; IPv4 entered through InputConnection and the explicit period button; cursor insertion, selection replacement and missing selection handled.
+- **Update archive validation passed**: accepts a newer same-package/same-signer APK; rejects wrong package, different signer, same version and malformed APK. Tests use an isolated alternate signing key that is not distributed.
+- Both APKs build and Android lint reports zero errors. Delivered APKs use the existing development signing identity, version **0.3.0 / code 4**.
+
+## Behavior changes
+
+The phone listens for pairing before screen capture starts and advertises its actual Wi-Fi address. Quest explicitly uses Wi-Fi sockets. Both screens display the same six-digit code and require confirmation before exchanging remembered credentials. Android's capture prompt remains required. Quest waits for the streaming listener to be ready before connecting, and failures give actionable Wi-Fi messages instead of just `ConnectException`. The phone setup screen stays awake.
+
+The GitHub repository is public. Both apps check releases, download the matching APK, verify size, SHA-256, package, increasing version code and signing certificate, and open Android's installer. System install permission and final user confirmation remain required. The release's attached updater-install log records the post-publication GitHub download/install test when available.
+
+## Evidence
+
+- [Build and lint](artifacts/v3-build.log), [JVM results](artifacts/v3-unit-tests.json)
+- [Direct Wi-Fi results](artifacts/wifi-results.json), [network addresses/no forward](artifacts/wifi-network.json)
+- [Meta native tests](artifacts/v3-native-tests.log), [IPv4 entry](artifacts/address-entry-test.log)
+- [Update archive validation](artifacts/updater-validation.log)
+- [Connected Meta panel](artifacts/meta-wifi-connected.png)
+
+## Remaining hardware checks
+
+No physical S25 or Quest 2 was attached. The reported home-network failure cannot be confirmed fixed on those exact devices yet. Physical router multicast/isolation behavior, One UI permissions, Quest controller/keyboard delivery, physical audio output, install-permission UI, latency, heat and battery life still need device testing. Audio capture quality and the full legacy control regression results below are the 0.2 baseline; the native audio/input checks above were rerun for 0.3.
+
+Meta Spatial Simulator runs these Android panel APKs; the separate Meta XR Simulator is for immersive OpenXR apps. The custom pairing/transport has automated checks but no independent audit. Saved-credential streams do not provide forward secrecy if their secret is later disclosed.
+
+---
+
+# Historical 0.2.0 baseline (not rerun in full for 0.3)
 
 Test date: December 7, 2026 (America/New_York).
 

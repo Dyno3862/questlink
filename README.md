@@ -1,4 +1,4 @@
-# QuestLink 0.2.0
+# QuestLink 0.3.0
 
 Two native Android apps for using an Android phone from a floating panel on Meta Quest over local Wi-Fi. Built for a Galaxy S25 and Quest 2; see [TEST_REPORT.md](TEST_REPORT.md) for the exact tested environments and remaining hardware checks.
 
@@ -20,12 +20,16 @@ adb -s QUEST_SERIAL install -r artifacts/QuestLink-Quest.apk
 
 1. Put both devices on the same Wi-Fi network. Avoid guest networks with client isolation.
 2. Open **QuestLink Phone**. For remote control, tap **Enable remote control**, read the disclosure, and enable **QuestLink remote control** in Android Accessibility settings. You can leave it disabled for view-only use. On Samsung, a sideloaded app may require you to explicitly allow restricted settings from its App info page first.
-3. Choose **Share phone audio** if wanted. Tap **Start sharing**, respond to the notification and audio permission prompts, and approve Android's **entire screen** capture prompt. Android labels the playback-capture permission as microphone/record audio; QuestLink only captures permitted app playback.
-4. Open **QuestLink** on Quest. Enter the phone's Wi-Fi IPv4 address and the displayed 20-character pairing key. Leave **Remember this phone** checked to save this pair. Hyphens and spaces are optional. Install version 0.2 on both devices; its protocol is incompatible with 0.1.
+3. Choose **Share phone audio** if wanted. Keep QuestLink Phone open and the phone unlocked.
+4. On Quest, tap **Search Wi-Fi** and select your phone. Compare the six-digit code on both screens, then tap **Codes match** on **both devices**. Only after both confirmations does the phone ask for Android screen-capture consent. Approve **entire screen** sharing. Devices are remembered automatically. Android labels playback-capture permission as microphone/record audio; QuestLink captures permitted app playback only.
 5. Point and click to tap; hold and drag to swipe; hold still to long-press. Use **Scroll down/up**, a mouse wheel, or supported joystick/DPAD events to scroll. **Zoom +/−** sends a two-finger pinch. **Two-finger drag** makes one controller drag act as two fingers. Native multi-pointer input preserves up to five paths when the shell supplies those events. Use **Mute audio**, **Back**, **Home**, and **Recents** as needed. **Type text** replaces the focused editable phone field's contents; password fields are excluded.
 6. Tap **Stop sharing** on the phone or in its notification to end the session. Locking the phone also stops sharing. Starting again creates a fresh key.
 
-**Quick reconnect:** start sharing on the phone again, approve Android's capture prompt, then choose **Saved phones → your phone → Reconnect** on Quest. No key entry is needed. Local mDNS discovery updates the address when available; otherwise the last address is used. **Edit address** lets you correct it manually. Android still requires consent for every new capture session.
+**Quick reconnect:** open QuestLink Phone, then choose **Saved phones → your phone → Reconnect** on Quest, or select it in **Search Wi-Fi**. No new code is needed. Android still requires consent for every new capture session. Keep the phone unlocked. Discovery refreshes a saved address; the last address and manual editing remain available as fallbacks.
+
+**Manual address fallback:** enter the phone's Wi-Fi IPv4 address and leave the optional key blank to compare codes. The headset requests a text keyboard and also has a dedicated **.** button. The optional 20-character key supports the older manual flow after starting capture on the phone; its checkbox controls remembering that manual pairing.
+
+**In-app updates:** tap **Updates** on Quest or **Check for updates** on the phone. The apps check this public GitHub repository for the newest numbered release, including development prereleases. Approve downloading, allow installs from QuestLink if Android requests it, then confirm Android's installer. The updater verifies download size/checksum, app package, increasing version code and the installed signing certificate. Saved devices are preserved. Install 0.3.0 manually on both devices once to get the updater; older versions do not contain it. Quest OS must expose the standard Android install-permission screen and installer; otherwise sideload the APK using developer tools.
 
 **Forget devices:** use **Saved headsets** on the phone to revoke a headset, disconnect it, and rotate the current pairing key. Use **Saved phones → your phone → Forget phone** on Quest to remove its local entry. Forgetting locally on Quest does not remove the phone's record; revoke there too if needed. Each app remembers up to 16 counterparts.
 
@@ -64,46 +68,43 @@ Modules:
 | `phone` | Consent UI, MediaProjection foreground service, ImageReader capture, AccessibilityService input |
 | `quest` | Native Quest panel, pairing UI, bitmap renderer, input coordinate mapping |
 | `core` | Authenticated transport, audio and multi-pointer packets, aspect-fit mapping; JVM tests |
-| `common` | Android Keystore pairing vault and local mDNS discovery |
+| `common` | Android Keystore pairing vault, Wi-Fi discovery and verified GitHub updater |
 | `fixture` | Separate emulator-only UI test app; never included inside either delivered APK |
 
 ## Developer tests
 
 JVM tests exercise bidirectional streaming, saved/revoked credentials, wrong keys, tampering/replay, audio format bounds, multi-pointer paths, input validation, Unicode and letterbox mapping.
 
-The device test drives the **actual APKs** on an Android API 35 emulator and **Meta Spatial Simulator**, using Android ADB and Meta VR CLI. It uses a PC port forward only because the emulators have separate virtual networks.
+The current integration suite drives the **actual APKs** on an Android 16 emulator and **Meta Spatial Simulator**. Emulator 36.5+ supports shared Wi-Fi between instances: use two distinct `wlan0` addresses and no ADB TCP forwards.
 
 ```powershell
-.\gradlew.bat :fixture:assembleDebug
-adb -s emulator-5554 install -r fixture/build/outputs/apk/debug/fixture-debug.apk
-adb -s emulator-5554 install -r artifacts/QuestLink-Phone.apk
-metavr -d emulator-5556 app install artifacts/QuestLink-Quest.apk
-python scripts/device_smoke.py --adb "$env:ANDROID_HOME/platform-tools/adb.exe"
+.\gradlew.bat :fixture:assembleDebug :quest:assembleDebugAndroidTest
+python scripts/wifi_smoke.py --phone emulator-5558 --quest emulator-5554 --adb "$env:ANDROID_HOME/platform-tools/adb.exe"
+adb -s emulator-5554 install -r quest/build/outputs/apk/androidTest/debug/quest-debug-androidTest.apk
+adb -s emulator-5554 shell am instrument -w dev.questlink.quest.test/dev.questlink.quest.DeveloperTests
+# IPv4 keyboard and period-button checks:
+.\gradlew.bat :quest:assembleDebugAndroidTest '-PtestRunner=dev.questlink.quest.AddressEntryTests'
+adb -s emulator-5554 install -r quest/build/outputs/apk/androidTest/debug/quest-debug-androidTest.apk
+adb -s emulator-5554 shell am instrument -w dev.questlink.quest.test/dev.questlink.quest.AddressEntryTests
 ```
 
-`device_smoke.py` refuses physical-device serials. Use disposable emulators: it changes accessibility and rotation settings, starts capture with the system consent UI, runs remote input checks, then stops capture and removes its port forward. Results and screenshots go into `artifacts/`.
+Use disposable emulators: `wifi_smoke.py` clears both apps' data and changes test permissions/settings. It refuses physical-device serials, checks matching codes and refusals, capture consent, remote taps, saved reconnect and lock revocation. Native instrumentation covers multi-pointer input, wheel scrolling, audio playback/mute, encrypted storage and mDNS. `UpdateTests` validates newer/same-version, package, signer and malformed-APK decisions using isolated test fixtures.
 
-The v0.2 suite `scripts/features_smoke.py` tests actual phone multi-touch, scroll buttons, captured test-tone audio, remembered reconnect after both processes restart, and revocation. Run it on the same disposable devices.
-
-The Android instrumentation APK is separate from the deliverables. It tests native multi-pointer and wheel events, cancellation/rotation, AudioTrack playback, Keystore storage and mDNS:
-
-```powershell
-.\gradlew.bat :quest:assembleDebugAndroidTest
-adb -s emulator-5556 install -r quest/build/outputs/apk/androidTest/debug/quest-debug-androidTest.apk
-adb -s emulator-5556 shell am instrument -w dev.questlink.quest.test/dev.questlink.quest.DeveloperTests
-```
-
-The additional `scripts/api36_smoke.py` check uses an Android 16 emulator at `emulator-5558` and the local JDK under `.tools/jdk`. It exercises consent denial/cancellation and streams through `scripts/StreamProbe.java`, checking decoded JPEGs in both orientations. Install the phone and fixture APKs on that disposable emulator before running it.
+The older `device_smoke.py`, `features_smoke.py`, `api36_smoke.py` and audio probe scripts document the 0.2 test baseline. Their PC-forwarded connection setup is historical; use the direct Wi-Fi suite for 0.3.
 
 Meta's [Spatial Simulator](https://developers.meta.com/vr/documentation/android-apps/spatial-sim-overview/) runs Android panel apps. [Meta XR Simulator](https://developers.meta.com/vr/documentation/native/xrsim-intro/) is the separate OpenXR runtime for immersive apps and does not execute these panel APKs.
 
 ## Protocol and privacy
 
-TCP port **42875**, no cloud service or analytics in either app. A new cryptographically random 20-character key (100 bits from a 32-symbol alphabet) is generated for each sharing session and held only in memory. Remembered pairs receive a unique credential ID and independent 40-character secret (200 bits) inside the authenticated encrypted connection. Those secrets and saved device details are encrypted at rest using a non-exportable AES-256 Android Keystore key. Pairing preferences are excluded from backup/device transfer. Reinstalling or clearing app data requires pairing again.
+Wi-Fi mDNS discovers phones; TCP port **42874** handles code pairing and capture readiness, and **42875** carries encrypted media/control. Both use the actual Wi-Fi interface. Screen content never goes through a cloud service. Only user-initiated update checks/downloads contact GitHub.
+
+New pairing uses ephemeral P-256 ECDH with commit/reveal, a transcript-derived six-digit comparison code and encrypted confirmation messages. Both users must confirm before persistent credentials are issued or capture is requested. The displayed code is not used as a password. New pairings are saved automatically.
+
+For the older manual-key fallback, a new cryptographically random 20-character key (100 bits from a 32-symbol alphabet) is generated for each sharing session and held only in memory. Remembered pairs receive a unique credential ID and independent 40-character secret (200 bits) inside the authenticated encrypted connection. Those secrets and saved device details are encrypted at rest using a non-exportable AES-256 Android Keystore key. Pairing preferences are excluded from backup/device transfer. Reinstalling or clearing app data requires pairing again.
 
 The v2 handshake binds the credential ID to key derivation and uses fresh 32-byte nonces and mutual HMAC-SHA256 proofs. Direction-specific keys encrypt framed packets with AES-256-GCM and monotonically increasing nonce counters. Replay, altered ciphertext and invalid packet sizes fail closed. A slow peer cannot accumulate an unbounded video queue: only the newest captured frame is retained. Handshake/read timeouts close stalled connections. The phone accepts no input until the peer authenticates and capture is active. Discovery advertises only a public device identity and does not replace authentication.
 
-This small custom protocol has automated checks but has not had an independent security audit, and it does not provide forward secrecy if a pairing key is later disclosed. Use a trusted local network and do not share the pairing key. A production version should use a reviewed pairing/transport protocol and receive a security review.
+This small custom protocol has automated checks but has not had an independent security audit, and the saved-credential streaming transport does not provide forward secrecy if its secret is later disclosed. Use a trusted local network and do not share the pairing key. A production version should use a reviewed pairing/transport protocol and receive a security review.
 
 The accessibility service only acts on explicit remote commands. It does not log accessibility events. Android's standard [MediaProjection consent rules](https://developer.android.com/media/grow/media-projection) govern capture, and the standard [AccessibilityService APIs](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService) perform remote gestures and navigation.
 

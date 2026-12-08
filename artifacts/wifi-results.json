@@ -1,0 +1,46 @@
+[
+  {
+    "test": "Wi-Fi discovery finds a separate device before capture; codes match without PC port forwarding",
+    "result": "passed"
+  },
+  {
+    "test": "Rejecting a code on Quest cancels pairing without screen capture",
+    "result": "passed"
+  },
+  {
+    "test": "Quest confirmation alone cannot start screen sharing",
+    "result": "passed"
+  },
+  {
+    "test": "Rejecting a code on phone cancels pairing without capture",
+    "result": "passed"
+  },
+  {
+    "test": "Both code confirmations lead to Android consent; no projection before consent",
+    "result": "passed"
+  },
+  {
+    "test": "Confirmed Wi-Fi pairing starts encrypted screen sharing after Android approval",
+    "result": "passed"
+  },
+  {
+    "test": "Remote tap crosses the shared Wi-Fi between separate devices",
+    "result": "passed"
+  },
+  {
+    "test": "Saved device reconnects over Wi-Fi without re-entering a key",
+    "result": "passed"
+  },
+  {
+    "test": "Declining renewed Android capture consent keeps sharing stopped",
+    "result": "passed"
+  },
+  {
+    "test": "Phone lock revokes the Wi-Fi sharing session",
+    "result": "passed"
+  },
+  {
+    "test": "No Android runtime crashes in Wi-Fi pairing/control tests",
+    "result": "passed"
+  }
+]

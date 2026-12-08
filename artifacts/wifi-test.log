@@ -1,0 +1,12 @@
+✓ Launched dev.questlink.quest
+PASS: Wi-Fi discovery finds a separate device before capture; codes match without PC port forwarding
+PASS: Rejecting a code on Quest cancels pairing without screen capture
+PASS: Quest confirmation alone cannot start screen sharing
+PASS: Rejecting a code on phone cancels pairing without capture
+PASS: Both code confirmations lead to Android consent; no projection before consent
+PASS: Confirmed Wi-Fi pairing starts encrypted screen sharing after Android approval
+PASS: Remote tap crosses the shared Wi-Fi between separate devices
+PASS: Saved device reconnects over Wi-Fi without re-entering a key
+PASS: Declining renewed Android capture consent keeps sharing stopped
+PASS: Phone lock revokes the Wi-Fi sharing session
+PASS: No Android runtime crashes in Wi-Fi pairing/control tests

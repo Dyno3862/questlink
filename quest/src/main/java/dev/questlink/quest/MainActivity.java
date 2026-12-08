@@ -28,6 +28,10 @@ public final class MainActivity extends Activity {
     private PhoneDiscovery discovery;
     private TrustedStore.Device selected;
     private boolean muted;
+    private AlertDialog comparisonDialog,searchDialog;
+    private ArrayAdapter<String> searchAdapter;
+    private List<PhoneDiscovery.Peer> visiblePhones=new java.util.ArrayList<>();
+    private AppUpdater updater;
     private volatile Connection connection;
     private final Handler main=new Handler(Looper.getMainLooper());
     private final AtomicReference<Frame> pending=new AtomicReference<>();
@@ -35,16 +39,29 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved); getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         trusted=new TrustedStore(this);discovery=new PhoneDiscovery(this);muted=getPreferences(0).getBoolean("muted",false);
+        updater=new AppUpdater(this,"QuestLink-Quest.apk");
+        discovery.listen(peers->main.post(()->updateSearch(peers)),message->main.post(()->{if(status!=null)status.setText(message);}));
         LinearLayout root=new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL); root.setPadding(20,12,20,12); root.setBackgroundColor(0xff0b111b); setContentView(root);
         root.setOnApplyWindowInsetsListener((v,i)->{v.setPadding(20,i.getSystemWindowInsetTop()+12,20,i.getSystemWindowInsetBottom()+12);return i;});
         LinearLayout header=new LinearLayout(this); header.setGravity(Gravity.CENTER_VERTICAL); root.addView(header);
         TextView title=label("QUESTLINK",23,0xff5be5cb); header.addView(title,new LinearLayout.LayoutParams(0,-2,1));
+        header.addView(button("Updates",updater::check));
         Button disconnect=button("Disconnect",()->disconnect("Disconnected. Start sharing on your phone to reconnect.")); header.addView(disconnect);
         status=label("Your phone, within reach. Pair over the same Wi-Fi.",15,0xffb3bfd0); root.addView(status);
         pairing=new LinearLayout(this); pairing.setOrientation(LinearLayout.VERTICAL); root.addView(pairing);
-        address=input("Phone Wi-Fi address (e.g. 192.168.1.25)",InputType.TYPE_CLASS_PHONE); address.setText(getPreferences(0).getString("address","")); pairing.addView(address);
-        key=input("20-character pairing key",InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS|InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD); pairing.addView(key);
-        remember=new CheckBox(this);remember.setText("Remember this phone");remember.setTextColor(Color.WHITE);remember.setChecked(true);pairing.addView(remember);
+        pairing.addView(button("Search Wi-Fi",this::searchWifi));
+        LinearLayout addressRow=new LinearLayout(this);pairing.addView(addressRow);
+        address=input("Phone Wi-Fi address (e.g. 192.168.1.25)",InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_URI|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        address.setText(getPreferences(0).getString("address",""));addressRow.addView(address,new LinearLayout.LayoutParams(0,-2,1));
+        Button dot=button(".",()->{
+            int start=address.getSelectionStart(),end=address.getSelectionEnd();
+            if(start<0 || end<0)start=end=address.length();
+            int cursor=Math.min(start,end);address.getText().replace(cursor,Math.max(start,end),".");
+            address.requestFocus();address.setSelection(cursor+1);
+        });
+        dot.setContentDescription("Insert period in phone address");addressRow.addView(dot);
+        key=input("20-character key (optional; older phone app)",InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS|InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD); pairing.addView(key);
+        remember=new CheckBox(this);remember.setText("Remember manual-key pairing");remember.setTextColor(Color.WHITE);remember.setChecked(true);pairing.addView(remember);
         LinearLayout pairButtons=new LinearLayout(this);pairing.addView(pairButtons);connect=button("Connect to phone",this::connect);pairButtons.addView(connect);
         pairButtons.addView(button("Saved phones",this::savedPhones));
         screen=new RemoteScreen(this,this::sendGesture); root.addView(screen,new LinearLayout.LayoutParams(-1,0,1));
@@ -66,11 +83,12 @@ public final class MainActivity extends Activity {
         try {
             if(!host.matches("(?:[0-9]{1,3}\\.){3}[0-9]{1,3}")) throw new IllegalArgumentException("Enter the phone's IPv4 Wi-Fi address.");
             for(String part:host.split("\\.")) if(Integer.parseInt(part)>255) throw new IllegalArgumentException("Invalid Wi-Fi address.");
-            code=selected==null?SecureChannel.normalizeCode(key.getText().toString()):selected.secret;id=selected==null?"":selected.id;
+            if(selected!=null || key.getText().toString().trim().isEmpty()){startPairConnection(host,CodePairing.PORT,selected,null);return;}
+            code=SecureChannel.normalizeCode(key.getText().toString());id="";
         } catch(IllegalArgumentException e) { status.setText(e.getMessage()); return; }
         disconnect(null); connect.setEnabled(false); status.setText("Connecting securely…");
         getPreferences(0).edit().putString("address",host).apply();
-        Connection c=new Connection(); connection=c;
+        Connection c;try{c=new Connection(WifiNetwork.current(this));}catch(IOException e){connect.setEnabled(true);status.setText(e.getMessage());return;}connection=c;
         new Thread(()->receive(c,host,id,code,save),"QuestLinkReceive").start();
     }
     private void receive(Connection c,String host,String id,String code,boolean save) {
@@ -113,7 +131,7 @@ public final class MainActivity extends Activity {
                     String message=new String(packet.data,StandardCharsets.UTF_8); main.post(()->{if(connection==c) status.setText(message);});
                 } else throw new IOException("Unexpected phone message");
             }
-        } catch(Exception e) { main.post(()->{if(connection==c) disconnect("Connection ended. Check Wi-Fi, sharing and pairing key. ("+e.getClass().getSimpleName()+")");}); }
+        } catch(Exception e) { main.post(()->{if(connection==c) disconnect("Connection ended. "+WifiNetwork.connectionError(e));}); }
         finally { c.close(); }
     }
     private void drawPending() {
@@ -142,9 +160,64 @@ public final class MainActivity extends Activity {
     private void disconnect(String message) {
         Connection c=connection; connection=null; if(c!=null)c.close();
         Frame f=pending.getAndSet(null); if(f!=null) f.bitmap.recycle();
+        if(comparisonDialog!=null){comparisonDialog.dismiss();comparisonDialog=null;}
         screen.clear(); pairing.setVisibility(View.VISIBLE); connect.setEnabled(true); if(message!=null)status.setText(message);
         showSelected();
     }
+    private void searchWifi(){
+        if(searchDialog!=null)searchDialog.dismiss();
+        searchAdapter=new ArrayAdapter<>(this,android.R.layout.simple_list_item_1);visiblePhones=new java.util.ArrayList<>();
+        searchDialog=new AlertDialog.Builder(this).setTitle("Searching Wi-Fi · open QuestLink Phone")
+            .setAdapter(searchAdapter,(d,index)->{
+                if(index>=visiblePhones.size())return;PhoneDiscovery.Peer peer=visiblePhones.get(index);
+                if(!peer.comparison){status.setText("Update QuestLink Phone to use matching-code pairing.");return;}
+                try{TrustedStore.Device saved=null;for(TrustedStore.Device device:trusted.list())if(device.phoneId.equals(peer.id)){saved=device;break;}
+                    selected=saved;address.setText(peer.address);key.setText("");showSelected();startPairConnection(peer.address,peer.port,saved,peer.id);
+                }catch(IOException e){status.setText(e.getMessage());}
+            }).setNegativeButton("Close",null).setNeutralButton("Refresh",(d,w)->searchWifi()).show();
+        discovery.stop();discovery.start();status.setText("Searching your Wi-Fi. Keep QuestLink Phone open and unlocked.");
+    }
+    private void updateSearch(List<PhoneDiscovery.Peer> peers){
+        if(searchDialog==null || !searchDialog.isShowing())return;visiblePhones=peers;searchAdapter.clear();for(PhoneDiscovery.Peer peer:peers)searchAdapter.add(peer.name+" · "+peer.address);searchAdapter.notifyDataSetChanged();searchDialog.setTitle(peers.isEmpty()?"Searching Wi-Fi · open QuestLink Phone":"Phones on Wi-Fi");
+    }
+    private void startPairConnection(String host,int port,TrustedStore.Device saved,String expectedPhone){
+        disconnect(null);connect.setEnabled(false);status.setText(saved==null?"Connecting for code comparison…":"Reconnecting over Wi-Fi…");
+        Connection c;try{c=new Connection(WifiNetwork.current(this));}catch(IOException e){connect.setEnabled(true);status.setText(e.getMessage());return;}connection=c;
+        new Thread(()->{
+            try{
+                c.pairSocket=c.wifi.socket();
+                try{c.pairSocket.connect(new InetSocketAddress(host,port),6000);}catch(ConnectException e){if(saved!=null){c.pairSocket.close();receive(c,host,saved.id,saved.secret,false);return;}throw e;}
+                c.pairSocket.setSoTimeout(8000);c.pairSocket.setTcpNoDelay(true);SecureChannel paired;TrustedStore.Device device=saved;
+                if(saved==null){
+                    c.pairSocket.getOutputStream().write(CodePairing.NEW);
+                    CodePairing.Result exchange=CodePairing.exchange(c.pairSocket.getInputStream(),c.pairSocket.getOutputStream(),false,trusted.identity(),Build.MODEL);
+                    if(expectedPhone!=null && !expectedPhone.equals(exchange.peerId))throw new IOException("Phone identity changed. Search Wi-Fi again.");
+                    c.pairSocket.setSoTimeout(95000);c.decision=new CompletableFuture<>();
+                    main.post(()->{
+                        if(connection!=c){c.decision.complete(false);return;}
+                        TextView digits=label(exchange.code,38,Color.WHITE);digits.setTypeface(Typeface.MONOSPACE);digits.setGravity(Gravity.CENTER);
+                        comparisonDialog=new AlertDialog.Builder(this).setTitle("Do these codes match?").setMessage("Compare this code with "+exchange.peerName+". Confirm on both devices only if they match.").setView(digits)
+                            .setPositiveButton("Codes match",(d,w)->{c.decision.complete(true);status.setText("Waiting for confirmation on the phone…");})
+                            .setNegativeButton("Don't match",(d,w)->c.decision.complete(false)).setOnCancelListener(d->c.decision.complete(false)).show();
+                    });
+                    CodePairing.confirm(exchange,c.decision,90000);paired=exchange.channel;
+                    JSONObject welcome=pairingMessage(paired);String id=welcome.getString("credentialId"),secret=welcome.getString("secret"),phoneId=welcome.getString("phoneId");
+                    if(!id.matches("[a-f0-9-]{36}") || secret.length()!=40 || !phoneId.equals(exchange.peerId))throw new IOException("Invalid saved phone response");
+                    device=new TrustedStore.Device(id,exchange.peerName,secret,host,phoneId);TrustedStore.Device keep=device;CompletableFuture<Boolean> stored=new CompletableFuture<>();
+                    main.post(()->{if(connection!=c){stored.complete(false);return;}try{trusted.put(keep);selected=keep;stored.complete(true);}catch(IOException e){stored.completeExceptionally(e);}});
+                    if(!stored.get(10,TimeUnit.SECONDS))throw new IOException("Pairing cancelled");paired.send(CodePairing.SAVED_ACK,new byte[0]);
+                }else{
+                    c.pairSocket.getOutputStream().write(CodePairing.SAVED);paired=SecureChannel.connect(c.pairSocket.getInputStream(),c.pairSocket.getOutputStream(),saved.id,saved.secret);
+                    JSONObject welcome=pairingMessage(paired);if(!saved.phoneId.equals(welcome.getString("phoneId")))throw new IOException("Saved phone identity did not match. Pair again.");
+                }
+                main.post(()->{if(connection==c){if(comparisonDialog!=null){comparisonDialog.dismiss();comparisonDialog=null;}status.setText("Paired · approve screen sharing on the phone");}});
+                c.pairSocket.setSoTimeout(175000);SecureChannel.Packet ready=paired.receive();if(ready.type!=CodePairing.READY || ready.data.length!=0)throw new IOException("Phone did not start screen sharing");c.pairSocket.close();
+                if(connection==c)receive(c,host,device.id,device.secret,false);
+            }catch(Exception e){main.post(()->{if(connection==c)disconnect("Connection ended. "+WifiNetwork.connectionError(e));});}
+            finally{c.close();}
+        },"QuestLinkCodePairing").start();
+    }
+    private static JSONObject pairingMessage(SecureChannel paired)throws Exception{SecureChannel.Packet packet=paired.receive();if(packet.type!=SecureChannel.WELCOME || packet.data.length>4096)throw new IOException("Invalid pairing response");return new JSONObject(new String(packet.data,StandardCharsets.UTF_8));}
     private void showSelected(){key.setVisibility(selected==null?View.VISIBLE:View.GONE);remember.setVisibility(selected==null?View.VISIBLE:View.GONE);connect.setText(selected==null?"Connect to phone":"Reconnect");if(selected!=null)address.setHint("Address for "+selected.name);}
     private void savedPhones(){
         try{
@@ -160,13 +233,16 @@ public final class MainActivity extends Activity {
         }catch(IOException e){new AlertDialog.Builder(this).setTitle("Saved phones unavailable").setMessage(e.getMessage()).setPositiveButton("Reset saved phones",(d,w)->{try{trusted.reset();selected=null;disconnect("Saved phones reset.");}catch(IOException ex){status.setText(ex.getMessage());}}).setNegativeButton("Cancel",null).show();}
     }
     @Override protected void onStart(){super.onStart();discovery.start();}
+    @Override protected void onResume(){super.onResume();updater.onResume();}
+    @Override protected void onDestroy(){updater.close();super.onDestroy();}
     @Override protected void onStop() { discovery.stop();disconnect("Disconnected while QuestLink was in the background."); super.onStop(); }
     private TextView label(String value,int size,int color) {TextView t=new TextView(this);t.setText(value);t.setTextSize(size);t.setTextColor(color);t.setPadding(4,6,4,6);return t;}
     private EditText input(String hint,int type) {EditText e=new EditText(this);e.setHint(hint);e.setContentDescription(hint);e.setTextColor(Color.WHITE);e.setHintTextColor(0xff8e9db4);e.setTextSize(17);e.setInputType(type);e.setSingleLine(true);e.setMinimumHeight(52);return e;}
     private Button button(String value,Runnable action) {Button b=new Button(this);b.setText(value);b.setAllCaps(false);b.setOnClickListener(v->action.run());return b;}
     private static final class Connection {
-        final Socket socket=new Socket(); final ScheduledExecutorService writer=Executors.newSingleThreadScheduledExecutor(); volatile SecureChannel channel;volatile AudioSink audio;
-        void close() {try{socket.close();}catch(IOException ignored){} writer.shutdownNow();if(audio!=null)audio.close();}
+        final WifiNetwork wifi;final Socket socket;final ScheduledExecutorService writer=Executors.newSingleThreadScheduledExecutor(); volatile SecureChannel channel;volatile AudioSink audio;volatile Socket pairSocket;volatile CompletableFuture<Boolean> decision;
+        Connection(WifiNetwork wifi)throws IOException{this.wifi=wifi;socket=wifi.socket();}
+        void close() {if(decision!=null)decision.complete(false);try{socket.close();}catch(IOException ignored){}try{if(pairSocket!=null)pairSocket.close();}catch(IOException ignored){}writer.shutdownNow();if(audio!=null)audio.close();}
     }
     private static final class Frame {
         final Bitmap bitmap; final int w,h; final Connection connection;

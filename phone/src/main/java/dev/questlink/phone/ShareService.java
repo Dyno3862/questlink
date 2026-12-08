@@ -11,7 +11,6 @@ import android.media.projection.*;
 import android.os.*;
 import android.util.DisplayMetrics;
 import android.view.*;
-import android.net.nsd.*;
 import org.json.JSONObject;
 import dev.questlink.common.*;
 import java.util.UUID;
@@ -24,13 +23,12 @@ import java.util.concurrent.atomic.AtomicReference;
 import dev.questlink.core.*;
 
 public final class ShareService extends Service {
-    public static volatile boolean running;
+    public static volatile boolean running,listening;
     public static volatile String status="Ready to share", pairingCode;
     private static volatile ShareService current;
     private TrustedStore trusted;
     private volatile String activeCredential="";
     private PlaybackCapture audio;
-    private NsdManager.RegistrationListener advertisement;
     private final Handler main=new Handler(Looper.getMainLooper());
     private HandlerThread captureThread;
     private Handler captureHandler;
@@ -77,7 +75,6 @@ public final class ShareService extends Service {
             display=projection.createVirtualDisplay("QuestLink",captureW,captureH,getResources().getDisplayMetrics().densityDpi,DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,reader.getSurface(),null,captureHandler);
             pairingCode=SecureChannel.newCode(); running=alive=true; status="Sharing · waiting for Quest";
             if(intent.getBooleanExtra("audio",false) && checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==android.content.pm.PackageManager.PERMISSION_GRANTED){audio=new PlaybackCapture(feedback::set);audio.start(projection);}
-            advertise();
             new Thread(this::serve,"QuestLinkServer").start();
         } catch(Exception e) { status="Could not share: "+e.getClass().getSimpleName(); stopSelf(); }
         return START_NOT_STICKY;
@@ -127,7 +124,7 @@ public final class ShareService extends Service {
     }
     private void serve() {
         try(ServerSocket listener=new ServerSocket()) {
-            server=listener; listener.setReuseAddress(true); listener.bind(new InetSocketAddress(SecureChannel.PORT));
+            server=listener; listener.setReuseAddress(true); listener.bind(new InetSocketAddress(WifiNetwork.current(this).address,SecureChannel.PORT));listening=true;
             while(alive) {
                 Socket socket=listener.accept(); peer=socket;
                 try {
@@ -191,22 +188,17 @@ public final class ShareService extends Service {
         } catch(Exception ignored) { close(socket); }
     }
     private static void close(Socket socket) { try { socket.close(); } catch(IOException ignored) { } }
+    public static void disconnectViewer(){ShareService service=current;if(service!=null && service.peer!=null)close(service.peer);}
     public static void forgetConnected(String id){
         ShareService s=current;if(s==null)return;
         // A forgotten peer may remember the key used for its original pairing, too.
         if(s.alive)pairingCode=SecureChannel.newCode();
         if((id==null || s.activeCredential.isEmpty() || id.equals(s.activeCredential)) && s.peer!=null)close(s.peer);
     }
-    private void advertise(){
-        NsdServiceInfo info=new NsdServiceInfo();info.setServiceType(PhoneDiscovery.TYPE);info.setServiceName("QuestLink-"+trusted.identity().substring(0,8));info.setPort(SecureChannel.PORT);info.setAttribute("id",trusted.identity());
-        advertisement=new NsdManager.RegistrationListener(){public void onServiceRegistered(NsdServiceInfo i){}public void onRegistrationFailed(NsdServiceInfo i,int e){}public void onServiceUnregistered(NsdServiceInfo i){}public void onUnregistrationFailed(NsdServiceInfo i,int e){}};
-        try{getSystemService(NsdManager.class).registerService(info,NsdManager.PROTOCOL_DNS_SD,advertisement);}catch(RuntimeException ignored){}
-    }
     @Override public void onDestroy() {
-        alive=running=false; pairingCode=null; channel=null;
+        alive=running=listening=false; pairingCode=null; channel=null;
         if(current==this)current=null;
         if(audio!=null)audio.close();
-        if(advertisement!=null)try{getSystemService(NsdManager.class).unregisterService(advertisement);}catch(RuntimeException ignored){}
         if(status.startsWith("Sharing") || status.startsWith("Connected")) status="Sharing stopped";
         if(peer!=null) close(peer);
         try { if(server!=null) server.close(); } catch(IOException ignored) { }

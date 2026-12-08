@@ -1,0 +1,5 @@
+{
+  "phone_wifi": "10.0.2.18",
+  "quest_wifi": "10.0.2.17",
+  "adb_tcp_forwarding": false
+}
